@@ -48,7 +48,7 @@ func TestPostgresGraphEvidenceRespectsACL(t *testing.T) {
 		"a": {ID: "a", Tenant: "beichen", Active: true, EvidenceChunk: "seed-runbook-v2"},
 		"b": {ID: "b", Tenant: "beichen", Active: true, EvidenceChunk: "seed-security-1"},
 	}
-	edges := []GraphEdge{{ID: "ab", Tenant: "beichen", From: "a", To: "b", Active: true, Relation: "test_link", EvidenceChunk: "seed-runbook-v2"}}
+	edges := []GraphEdge{{ID: "ab", Tenant: "beichen", From: "a", To: "b", Active: true, Relation: "related_to", EvidenceChunk: "seed-runbook-v2"}}
 	for _, tc := range []struct {
 		groups []string
 		want   int
