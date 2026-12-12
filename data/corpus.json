@@ -1,0 +1,78 @@
+{
+  "documents": [
+    {
+      "id": "doc-runbook-v1",
+      "tenant": "beichen",
+      "version": 1,
+      "audience": ["engineering", "oncall"],
+      "source": "研发手册.md#故障处置",
+      "text": "生产 API 连续 5 分钟出现超时告警时，值班人员先确认告警范围和最近一次发布。若错误率持续升高，按回滚清单恢复到上一稳定版本，并记录开始时间、变更编号和恢复结果。"
+    },
+    {
+      "id": "doc-security-v1",
+      "tenant": "beichen",
+      "version": 1,
+      "audience": ["security"],
+      "source": "信息安全制度.md#密钥轮换",
+      "text": "生产数据库凭证由安全组保管。轮换完成后，应用负责人需要验证新凭证，并在确认连接正常后撤销旧凭证。"
+    },
+    {
+      "id": "doc-support-v3",
+      "tenant": "beichen",
+      "version": 3,
+      "audience": ["support", "engineering"],
+      "source": "售后工单.md#设备重启",
+      "text": "设备序列号 BC-204 重启后仍无法联网时，先核对指示灯状态和最近一次固件版本，再按工单模板记录现场时间与错误码。"
+    },
+    {
+      "id": "doc-vendor-v1",
+      "tenant": "other-company",
+      "version": 1,
+      "audience": ["engineering"],
+      "source": "供应商指南.md#维护窗口",
+      "text": "供应商维护窗口为每周三 02:00 至 03:00。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-oncall-001",
+      "tenant": "beichen",
+      "principal": "oncall",
+      "question": "生产 API 持续超时后，值班人员先做什么？",
+      "answer": "先确认告警范围和最近一次发布。错误率持续升高时，按回滚清单恢复到上一稳定版本。",
+      "evidence": [
+        {"document_id": "doc-runbook-v1", "quote": "先确认告警范围和最近一次发布。若错误率持续升高，按回滚清单恢复到上一稳定版本"}
+      ],
+      "abstain_reason": ""
+    },
+    {
+      "id": "q-secret-001",
+      "tenant": "beichen",
+      "principal": "oncall",
+      "question": "生产数据库凭证由谁保管？",
+      "answer": "",
+      "evidence": [],
+      "abstain_reason": "当前身份没有安全组制度的访问权限。"
+    },
+    {
+      "id": "q-device-001",
+      "tenant": "beichen",
+      "principal": "support",
+      "question": "BC-204 重启后仍无法联网，工单应记录什么？",
+      "answer": "核对指示灯和固件版本，并记录现场时间与错误码。",
+      "evidence": [
+        {"document_id": "doc-support-v3", "quote": "核对指示灯状态和最近一次固件版本，再按工单模板记录现场时间与错误码"}
+      ],
+      "abstain_reason": ""
+    },
+    {
+      "id": "q-unknown-001",
+      "tenant": "beichen",
+      "principal": "engineering",
+      "question": "北辰设备下一年度的备件预算是多少？",
+      "answer": "",
+      "evidence": [],
+      "abstain_reason": "资料中没有该预算信息。"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+services:
+  docling:
+    image: quay.io/docling-project/docling-serve-cpu@sha256:23e1ac8a9b5468a1a9d8e1cf9df09b889175015a0ec03b2a0667d5773408667f
+    environment:
+      DOCLING_SERVE_ENABLE_UI: "0"
+    ports:
+      - "127.0.0.1:15001:5001"
